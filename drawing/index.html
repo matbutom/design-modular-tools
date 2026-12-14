@@ -103,6 +103,85 @@
 
         <section class="panel">
           <div class="panel-title">
+            <h2>Formas <kbd>F</kbd></h2>
+            <button type="button" class="help-btn" aria-label="Cómo funciona">?</button>
+            <div class="help-pop" role="tooltip">
+              Arrastra sobre el lienzo para crear una forma (<b>Shift</b> = proporcional), o haz click para poner una de 1 celda. La <b>pluma</b> (último ícono) dibuja trazados con curvas; doble click en un trazado edita sus puntos. Doble click en un rectángulo, elipse u otra forma (o el botón <b>Convertir en trazado</b>) la convierte en trazado para editar sus puntos. Click en una forma la selecciona; arrástrala para moverla. Sin modo activo o en <b>Seleccionar</b>, un click en una forma ya dibujada también la toma y activa este modo.<br><br>Los <b>cuadrados</b> del contorno cambian el tamaño (<b>Shift</b> mantiene la proporción). El <b>círculo</b> de arriba, o arrastrar justo fuera de una esquina, la rota (<b>Shift</b> = pasos de 15°). El ajuste a grilla puede ser a la celda completa o a la <b>media celda</b>; <b>Alt</b> lo invierte.<br><br><b>Ctrl/⌘ + A</b> selecciona todas las formas y <b>Shift + click</b> suma o quita una; el grupo se mueve, escala y rota con los mismos manejadores.<br><br><b>Cuentagotas</b> (<b>I</b>): click en otra forma copia su color o degradado a la selección; con <b>Shift</b> toma el color exacto del pixel.<br><br><b>Supr</b> o <b>click derecho</b> borra, <b>Ctrl/⌘ + D</b> duplica, <b>R</b> rota 90°, <b>flechas</b> mueven, <b>[ ]</b> cambian el orden, <b>Esc</b> suelta.<br><br>La paleta pinta el color marcado (A o B).
+            </div>
+          </div>
+          <div class="control-row">
+            <label>Activar</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggleShapes">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div id="shapesControls" class="shapes-controls" style="display: none;">
+            <div id="freeShapePicker" class="shape-picker shape-picker-full"></div>
+            <div id="penHint" class="hint" style="display: none;"></div>
+            <div id="fillTypePicker" class="segmented">
+              <button type="button" data-fill="none" title="Sin relleno">Sin</button>
+              <button type="button" data-fill="solid">Sólido</button>
+              <button type="button" data-fill="linear">Lineal</button>
+              <button type="button" data-fill="radial">Radial</button>
+            </div>
+            <div id="fillPreview" class="fill-preview"></div>
+            <div id="colorsRow" class="control-row">
+              <label>Colores</label>
+              <div class="stop-row">
+                <input type="color" id="stopColor0" class="color-input stop-input" title="Color A">
+                <button type="button" id="btnSwapStops" class="btn-stepper" title="Invertir colores">⇄</button>
+                <input type="color" id="stopColor1" class="color-input stop-input" title="Color B">
+              </div>
+            </div>
+            <div id="angleRow" class="control-row">
+              <label>Ángulo</label>
+              <div class="range-row">
+                <input type="range" id="gradientAngle" min="0" max="359" step="1" value="90">
+                <span id="gradientAngleValue">90°</span>
+              </div>
+            </div>
+            <div class="control-row">
+              <label>Trazo</label>
+              <div class="stop-row">
+                <input type="color" id="strokeColor" class="color-input stop-input" title="Color del trazo">
+                <input type="number" id="strokeWidth" class="stepper-input stroke-width" min="0" max="10" step="0.05" value="0" title="Grosor en celdas (0 = sin trazo)">
+              </div>
+            </div>
+            <button type="button" id="btnEyedropper" class="btn btn-tool" title="Toma el color de otra forma o del dibujo">Cuentagotas <kbd>I</kbd></button>
+            <div class="control-row">
+              <label>Ajustar a grilla</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggleSnap" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div id="snapStepPicker" class="segmented">
+              <button type="button" data-step="1">1 celda</button>
+              <button type="button" data-step="0.5">½ celda</button>
+            </div>
+            <div id="shapeSelectedControls" class="shapes-controls" style="display: none;">
+              <div id="shapeSelectionInfo" class="hint" style="display: none;"></div>
+              <div class="control-row">
+                <label>Rotación</label>
+                <div class="stepper">
+                  <input type="number" id="shapeRotation" class="stepper-input" step="1" value="0">
+                  <span>°</span>
+                </div>
+              </div>
+              <button type="button" id="btnShapeToPath" class="btn-small">Convertir en trazado</button>
+              <div class="shape-actions">
+                <button type="button" id="btnShapeDuplicate" class="btn-small">Duplicar</button>
+                <button type="button" id="btnShapeDelete" class="btn-small">Borrar</button>
+                <button type="button" id="btnShapeForward" class="btn-small">Subir ]</button>
+                <button type="button" id="btnShapeBackward" class="btn-small">Bajar [</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
             <h2>Paleta</h2>
             <button type="button" class="help-btn" aria-label="Cómo funciona">?</button>
             <div class="help-pop" role="tooltip">

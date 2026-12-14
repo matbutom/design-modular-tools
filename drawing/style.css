@@ -711,3 +711,118 @@ kbd {
 .help-btn:focus + .help-pop {
   display: block;
 }
+
+/* ── Modo formas ── */
+.shapes-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.segmented button {
+  padding: 6px 0;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: var(--bg);
+  color: #666;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.segmented button:first-child {
+  border-left: none;
+}
+
+.segmented button:hover {
+  background: var(--hover-bg);
+  color: var(--fg);
+}
+
+.segmented button.active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.fill-preview {
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.stop-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stop-input {
+  width: 44px;
+  height: 28px;
+}
+
+.stop-input.active {
+  border-color: var(--bg);
+  box-shadow: 0 0 0 2px var(--fg);
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.range-row input[type="range"] {
+  width: 96px;
+  accent-color: var(--fg);
+}
+
+.range-row span {
+  min-width: 32px;
+  text-align: right;
+  font-size: 12px;
+}
+
+.shape-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.stroke-width {
+  width: 52px;
+  height: 28px;
+}
+
+.btn-tool.active {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.btn-tool.active kbd {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--bg);
+}
+
+#penHint b {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Selector de formas a todo el ancho (formas + pluma) */
+.shape-picker-full {
+  justify-content: space-between;
+}
